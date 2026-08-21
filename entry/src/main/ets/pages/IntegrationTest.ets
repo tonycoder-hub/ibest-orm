@@ -2,7 +2,8 @@
  * 集成测试和性能测试页面
  * 使用 RdbStore 进行完整业务流程测试
  */
-import { runAllIntegrationTests, IntegrationTestStats, PerformanceResult, createRelationalStoreAdapter } from '@ibestservices/ibest-orm';
+import { createRelationalStoreAdapter } from '@ibestservices/ibest-orm';
+import { runAllIntegrationTests, IntegrationTestStats, PerformanceResult } from '../../../../../library/src/ohosTest/ets/__tests__/integration.test';
 import { relationalStore } from '@kit.ArkData';
 
 @Entry

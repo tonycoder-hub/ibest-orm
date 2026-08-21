@@ -1,7 +1,8 @@
 /**
  * 关联操作测试页面
  */
-import { runRelationTests, getRelationTestStats, RelationTestResult, RelationTestSuite, RelationTestStats, createRelationalStoreAdapter } from '@ibestservices/ibest-orm';
+import { createRelationalStoreAdapter } from '@ibestservices/ibest-orm';
+import { runRelationTests, getRelationTestStats, RelationTestResult, RelationTestSuite, RelationTestStats } from '../../../../../library/src/ohosTest/ets/__tests__/RelationTest';
 import { relationalStore } from '@kit.ArkData';
 
 @Entry

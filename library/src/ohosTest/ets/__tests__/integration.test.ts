@@ -2,15 +2,15 @@
  * 集成测试和性能测试
  */
 
-import { ORM, initORM, getORM } from '../core';
-import { Table, Column, PrimaryKey, CreatedAt, UpdatedAt, SoftDelete, NotNull, HasMany, BelongsTo } from '../decorator';
-import { ColumnType, LogLevel, RelationType } from '../types';
-import { metadataStorage, RelationMetadata } from '../types/metadata';
-import { DatabaseAdapter } from '../adapter';
-import { validate, Required, Length, Range, Email, Min, Max } from '../validator';
-import { QueryCache, initQueryCache, getQueryCache } from '../cache';
-import { setTimeFormat, getTimeFormat } from '../utils';
-import { setErrorLocale } from '../error';
+import { ORM, initORM, getORM } from '../../../main/ets-next/core';
+import { Table, Column, PrimaryKey, CreatedAt, UpdatedAt, SoftDelete, NotNull, HasMany, BelongsTo } from '../../../main/ets-next/decorator';
+import { ColumnType, LogLevel, RelationType } from '../../../main/ets-next/types';
+import { metadataStorage, RelationMetadata } from '../../../main/ets-next/types/metadata';
+import { DatabaseAdapter } from '../../../main/ets-next/adapter';
+import { validate, Required, Length, Range, Email, Min, Max } from '../../../main/ets-next/validator';
+import { QueryCache, initQueryCache, getQueryCache } from '../../../main/ets-next/cache';
+import { setTimeFormat, getTimeFormat } from '../../../main/ets-next/utils';
+import { setErrorLocale } from '../../../main/ets-next/error';
 
 // ========== 测试实体 ==========
 
