@@ -3,15 +3,15 @@
  * 在模拟器/真机上运行单元测试
  */
 
-import { ORM, initORM, getORM, DatabaseAdapter } from '../index';
-import { Table, Column, PrimaryKey, CreatedAt, SoftDelete, HasMany, BelongsTo } from '../decorator';
-import { ColumnType, LogLevel } from '../types';
-import { metadataStorage } from '../types/metadata';
-import { camelToSnake, snakeToCamel, classToTable } from '../utils/naming';
-import { validate, Required, Length, Range } from '../validator';
-import { QueryCache } from '../cache';
-import { formatDate, setTimeFormat, getTimeFormat } from '../utils';
-import { setErrorLocale, getErrorLocale, ErrorCode, ORMError } from '../error';
+import { ORM, initORM, getORM, DatabaseAdapter } from '../../../main/ets-next';
+import { Table, Column, PrimaryKey, CreatedAt, SoftDelete, HasMany, BelongsTo } from '../../../main/ets-next/decorator';
+import { ColumnType, LogLevel } from '../../../main/ets-next/types';
+import { metadataStorage } from '../../../main/ets-next/types/metadata';
+import { camelToSnake, snakeToCamel, classToTable } from '../../../main/ets-next/utils/naming';
+import { validate, Required, Length, Range } from '../../../main/ets-next/validator';
+import { QueryCache } from '../../../main/ets-next/cache';
+import { formatDate, setTimeFormat, getTimeFormat } from '../../../main/ets-next/utils';
+import { setErrorLocale, getErrorLocale, ErrorCode, ORMError } from '../../../main/ets-next/error';
 
 // ========== 测试实体 ==========
 @Table()

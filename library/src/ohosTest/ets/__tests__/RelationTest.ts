@@ -2,10 +2,10 @@
  * 关联操作独立测试
  */
 
-import { ORM, initORM, getORM } from '../core';
-import { Table, Column, PrimaryKey, HasOne, HasMany, BelongsTo, ManyToMany } from '../decorator';
-import { ColumnType, LogLevel, CascadeType } from '../types';
-import { DatabaseAdapter } from '../adapter';
+import { ORM, initORM, getORM } from '../../../main/ets-next/core';
+import { Table, Column, PrimaryKey, HasOne, HasMany, BelongsTo, ManyToMany } from '../../../main/ets-next/decorator';
+import { ColumnType, LogLevel, CascadeType } from '../../../main/ets-next/types';
+import { DatabaseAdapter } from '../../../main/ets-next/adapter';
 
 // ========== 实体定义 ==========
 

@@ -2,8 +2,8 @@
  * RdbStore 适配器测试页面
  * 使用 RelationalStoreAdapter 测试 ORM 功能
  */
-import { runAllTests, getTestStats, TestResult, TestSuite, TestStats, IBestORMInit } from '@ibestservices/ibest-orm';
-import { getORM, Table, Column as Field, PrimaryKey, ColumnType } from '@ibestservices/ibest-orm';
+import { IBestORMInit, getORM, Table, Column as Field, PrimaryKey, ColumnType } from '@ibestservices/ibest-orm';
+import { runAllTests, getTestStats, TestResult, TestSuite, TestStats } from '../../../../../library/src/ohosTest/ets/__tests__/TestRunner';
 import { relationalStore } from '@kit.ArkData';
 
 // 使用 @ObservedV2 + @Trace 装饰器（V1 的 @Observed 不支持）
