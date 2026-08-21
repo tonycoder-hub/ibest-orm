@@ -88,7 +88,16 @@ class MetadataStorage {
     const entity = this.getOrCreateEntity(target);
     const existingIndex = entity.columns.findIndex(c => c.propertyKey === metadata.propertyKey);
     if (existingIndex >= 0) {
-      entity.columns[existingIndex] = metadata;
+      const existing = entity.columns[existingIndex];
+      if (metadata.isPrimaryKey) {
+        // Merge PK flags into the existing @Column; keep an explicit Column.name
+        existing.isPrimaryKey = true;
+        existing.isAutoIncrement = metadata.isAutoIncrement;
+        existing.isNotNull = true;
+        metadata = existing;
+      } else {
+        entity.columns[existingIndex] = metadata;
+      }
       // 更新 primaryKeys 数组
       if (metadata.isPrimaryKey) {
         const pkIndex = entity.primaryKeys.findIndex(pk => pk.propertyKey === metadata.propertyKey);

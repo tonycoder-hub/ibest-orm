@@ -55,13 +55,26 @@ export function PrimaryKey(options?: { autoIncrement?: boolean }): PropertyDecor
     const constructor = target.constructor as Class;
     const key = String(propertyKey);
     const opts = options || {};
+    const isAutoIncrement = opts.autoIncrement ?? true;
+
+    // Merge PK flags into an existing @Column instead of replacing it.
+    // Otherwise name: propertyToColumn(key) would wipe @Column({ name: "id" }).
+    const existing = metadataStorage.getEntityMetadata(constructor)?.columns
+      .find(c => c.propertyKey === key);
+    if (existing) {
+      existing.isPrimaryKey = true;
+      existing.isAutoIncrement = isAutoIncrement;
+      existing.isNotNull = true;
+      metadataStorage.addColumnMetadata(constructor, existing);
+      return;
+    }
 
     const metadata: ColumnMetadata = {
       propertyKey: key,
       name: propertyToColumn(key),
       type: ColumnType.INTEGER,
       isPrimaryKey: true,
-      isAutoIncrement: opts.autoIncrement ?? true,
+      isAutoIncrement,
       isNotNull: true,
       isAutoCreateTime: false,
       isAutoUpdateTime: false,
